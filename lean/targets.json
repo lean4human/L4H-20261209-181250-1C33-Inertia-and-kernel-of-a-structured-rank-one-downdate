@@ -9,5 +9,34 @@
   "harness_revision": "7c4d354f939d2feac97eac7fb0ee0a1ef09fe091",
   "repository": "lean4human/L4H-20261209-181250-1C33-Inertia-and-kernel-of-a-structured-rank-one-downdate",
   "schema": "mathesis.paper-targets.v1",
-  "targets": {}
+  "targets": {
+    "proposition": {
+      "kind": "written-result",
+      "reading": {
+        "en": {
+          "statement": "Let $H$ be a real symmetric $k\\times k$ matrix (possibly singular) with $\\operatorname{In}(H)=(b_+,b_0,b_-)$ (numbers of positive, zero, negative eigenvalues with multiplicity), $u\\in\\mathbb R^k$ with $p=u^THu\\ne0$, and $K=H-(Hu)(Hu)^T/p$. If $p>0$ then $\\operatorname{In}(K)=(b_+-1,b_0+1,b_-)$; if $p<0$ then $\\operatorname{In}(K)=(b_+,b_0+1,b_--1)$. In both cases $\\ker K=\\ker H\\oplus\\mathbb Ru$ (internal direct sum).",
+          "title": "Inertia and kernel of a structured rank-one downdate",
+          "value": "It answers the inertia question of MathOverflow question 513954 for arbitrary, possibly singular, symmetric $H$, and is the mechanism behind the inertia result for $L$.\n\nA bordered matrix built from $H$ and $u$ is congruent to two different block forms, one involving $H$ and one involving $K$, and Sylvester's law of inertia compares them to give the inertia shift. The kernel statement follows since $Ku=0$ and $u\\notin\\ker H$ because $p\\ne0$."
+        },
+        "zh": {
+          "statement": "设 $H$ 为实对称 $k\\times k$ 矩阵（可奇异），$\\operatorname{In}(H)=(b_+,b_0,b_-)$（正、零、负特征值个数，计重数），$u\\in\\mathbb R^k$ 满足 $p=u^THu\\ne0$，$K=H-(Hu)(Hu)^T/p$。若 $p>0$，则 $\\operatorname{In}(K)=(b_+-1,b_0+1,b_-)$；若 $p<0$，则 $\\operatorname{In}(K)=(b_+,b_0+1,b_--1)$。两种情形下均有 $\\ker K=\\ker H\\oplus\\mathbb Ru$（内直和）。",
+          "title": "结构化秩一下修正的惯性指数与核",
+          "value": "它对任意（可能奇异的）对称 $H$ 回答了 MathOverflow 问题 513954 中的惯性问题，也是 $L$ 的惯性结果背后的机制。\n\n由 $H$ 与 $u$ 构造的镶边矩阵合同于两种不同的分块形式（一种含 $H$，一种含 $K$），再由 Sylvester 惯性定律比较得到惯性指数的变化。核的结论来自 $Ku=0$，且因 $p\\ne0$ 有 $u\\notin\\ker H$。"
+        }
+      },
+      "source": {
+        "authors": [
+          "Haobo Ma",
+          "Wenlin Zhang"
+        ],
+        "locator": "quote_1: bytes 18467..18719 sha256 a7a0c66be679923ec6f345a660e0f8ec44ae720d4e347f9a2a32d74e8c7bd4fc",
+        "path": "README.md",
+        "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23965055\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23965056\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 21673, \"sha256\": \"3d48172d292c85820257cb69fba86130bfc1005bd1a5984c46b0740e68ae2a80\", \"url\": \"/api/v1/collected-papers/das-mohanty-singular-squared-distance-laplacian/files/source?version=2\"}, \"work\": \"das-mohanty-singular-squared-distance-laplacian\"}",
+        "revision": "bf32e4c5f9d39db3a8c75333e6c6cb7e11f98c19",
+        "sha256": "83213168972c65b43b346bc4032c2bc4c5dee917d147bced5f5af9766afc8926"
+      },
+      "state": "preparing",
+      "target_digest": "b8cd2422ea0ed04d6b9f8ac75328ec39cefadf1b778626da6a74845eba346c5c"
+    }
+  }
 }
