@@ -1,0 +1,76 @@
+{
+  "clauses": [
+    {
+      "excerpt": "Let $H$ be a real symmetric $k\\times k$ matrix (possibly singular) with $\\operatorname{In}(H)=(b_+,b_0,b_-)$ (numbers of positive, zero, negative eigenvalues with multiplicity), $u\\in\\mathbb R^k$ with $p=u^THu\\ne0$, and $K=H-(Hu)(Hu)^T/p$. If $p>0$ then $\\operatorname{In}(K)=(b_+-1,b_0+1,b_-)$; if $p<0$ then $\\operatorname{In}(K)=(b_+,b_0+1,b_--1)$. In both cases $\\ker K=\\ker H\\oplus\\mathbb Ru$ (internal direct sum).",
+      "id": "curated-target",
+      "lean_fragment": "import Mathlib\n\n-- Inertia (positive, zero, negative), counted with algebraic multiplicity\n-- as roots of the characteristic polynomial.\nnoncomputable def posIdx {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) : ℕ :=\n  (M.charpoly.roots.filter (fun x => 0 < x)).card\n\nnoncomputable def zeroIdx {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) : ℕ :=\n  M.charpoly.roots.count 0\n\nnoncomputable def negIdx {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) : ℕ :=\n  (M.charpoly.roots.filter (fun x => x < 0)).card\n\n-- Corollary 11 (structured downdate K = H - (Hu)(Hu)ᵀ / p, p = uᵀ H u ≠ 0).\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (H : Matrix (Fin k) (Fin k) ℝ) (u : Fin k → ℝ),\n    H.IsSymm →\n    dotProduct u (H.mulVec u) ≠ 0 →\n    (0 < dotProduct u (H.mulVec u) →\n      posIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) + 1 = posIdx H ∧\n      zeroIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) = zeroIdx H + 1 ∧\n      negIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) = negIdx H) ∧\n    (dotProduct u (H.mulVec u) < 0 →\n      posIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) = posIdx H ∧\n      zeroIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) = zeroIdx H + 1 ∧\n      negIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) + 1 = negIdx H) ∧\n    -- ker K = ker H ⊕ ℝ u (internal direct sum)\n    LinearMap.ker (Matrix.mulVecLin (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)))\n      = LinearMap.ker (Matrix.mulVecLin H) ⊔ Submodule.span ℝ {u} ∧\n    Disjoint (LinearMap.ker (Matrix.mulVecLin H)) (Submodule.span ℝ {u})\n",
+      "source": "README.md"
+    }
+  ],
+  "environment": {
+    "lean_toolchain": "leanprover/lean4:v4.35.0",
+    "mathlib_revision": "56a005855ea17e0b0958f73ec801ae140b0a1679"
+  },
+  "kind": "written-result",
+  "producer_operation": "site-publication-bf32e4c5f9d39db3a8c75333e6c6cb7e11f98c19",
+  "reading": {
+    "en": {
+      "contribution": "A bordered matrix built from $H$ and $u$ is congruent to two different block forms, one involving $H$ and one involving $K$, and Sylvester's law of inertia compares them to give the inertia shift. The kernel statement follows since $Ku=0$ and $u\\notin\\ker H$ because $p\\ne0$.",
+      "credit": "Haobo Ma and Wenlin Zhang; the question and the congruence mechanism are from Lucid, MathOverflow question 513954, revision 2.",
+      "motivation": "It answers the inertia question of MathOverflow question 513954 for arbitrary, possibly singular, symmetric $H$, and is the mechanism behind the inertia result for $L$.",
+      "statement": "Let $H$ be a real symmetric $k\\times k$ matrix (possibly singular) with $\\operatorname{In}(H)=(b_+,b_0,b_-)$ (numbers of positive, zero, negative eigenvalues with multiplicity), $u\\in\\mathbb R^k$ with $p=u^THu\\ne0$, and $K=H-(Hu)(Hu)^T/p$. If $p>0$ then $\\operatorname{In}(K)=(b_+-1,b_0+1,b_-)$; if $p<0$ then $\\operatorname{In}(K)=(b_+,b_0+1,b_--1)$. In both cases $\\ker K=\\ker H\\oplus\\mathbb Ru$ (internal direct sum).",
+      "title": "Inertia and kernel of a structured rank-one downdate"
+    },
+    "zh": {
+      "contribution": "由 $H$ 与 $u$ 构造的镶边矩阵合同于两种不同的分块形式（一种含 $H$，一种含 $K$），再由 Sylvester 惯性定律比较得到惯性指数的变化。核的结论来自 $Ku=0$，且因 $p\\ne0$ 有 $u\\notin\\ker H$。",
+      "credit": "Haobo Ma 和 Wenlin Zhang；问题与合同变换机制来自 Lucid，MathOverflow 问题 513954，第2版。",
+      "motivation": "它对任意（可能奇异的）对称 $H$ 回答了 MathOverflow 问题 513954 中的惯性问题，也是 $L$ 的惯性结果背后的机制。",
+      "statement": "设 $H$ 为实对称 $k\\times k$ 矩阵（可奇异），$\\operatorname{In}(H)=(b_+,b_0,b_-)$（正、零、负特征值个数，计重数），$u\\in\\mathbb R^k$ 满足 $p=u^THu\\ne0$，$K=H-(Hu)(Hu)^T/p$。若 $p>0$，则 $\\operatorname{In}(K)=(b_+-1,b_0+1,b_-)$；若 $p<0$，则 $\\operatorname{In}(K)=(b_+,b_0+1,b_--1)$。两种情形下均有 $\\ker K=\\ker H\\oplus\\mathbb Ru$（内直和）。",
+      "title": "结构化秩一下修正的惯性指数与核"
+    }
+  },
+  "repository": "lean4human/L4H-20261209-181250-1C33-Inertia-and-kernel-of-a-structured-rank-one-downdate",
+  "review_scope": {
+    "boundary_cases": "Singular $H$ allowed; $p=0$ excluded.",
+    "correspondence": {
+      "conclusion": "$p>0$: $\\In(K)=(b_+-1,b_0+1,b_-)$; $p<0$: $\\In(K)=(b_+,b_0+1,b_--1)$; $\\ker K=\\ker H+\\mathbb Ru$ with $\\ker H\\cap\\mathbb Ru=0$.",
+      "correspondence": "The statement covers every real symmetric H : Matrix (Fin k) (Fin k) ℝ and every u with p = uᵀHu ≠ 0, and singular H is allowed, as in the source. K is written out as H - (1/p)•(Hu)(Hu)ᵀ. The inertia shifts for p > 0 and p < 0 are encoded additively and match (b_+-1, b_0+1, b_-) and (b_+, b_0+1, b_--1). ker K = ker H ⊕ ℝu is encoded as equality with ker H ⊔ span{u} together with Disjoint, which is the internal direct sum.",
+      "definitions": "Inertia $\\In=$ (positive, zero, negative eigenvalue counts with multiplicity). $\\oplus$: internal direct sum of subspaces.",
+      "hypotheses": "$H$ real symmetric (possibly singular), $p\\ne0$.",
+      "reviewer": "site-review-tmja72g9CoIootcAQrjJai-iMN5XTWAjAtMgu-aKkjk",
+      "scope": "Original curated target direct-14ab61b98fa212b8ff1e8fa5 / written-result only. Source classification and authors retained. No formal proof or new authorship is asserted.",
+      "source_statement": "Let $H$ be a real symmetric $k\\times k$ matrix (possibly singular) with $\\operatorname{In}(H)=(b_+,b_0,b_-)$ (numbers of positive, zero, negative eigenvalues with multiplicity), $u\\in\\mathbb R^k$ with $p=u^THu\\ne0$, and $K=H-(Hu)(Hu)^T/p$. If $p>0$ then $\\operatorname{In}(K)=(b_+-1,b_0+1,b_-)$; if $p<0$ then $\\operatorname{In}(K)=(b_+,b_0+1,b_--1)$. In both cases $\\ker K=\\ker H\\oplus\\mathbb Ru$ (internal direct sum)."
+    },
+    "dependencies": "Bordered-matrix congruence and Sylvester's law of inertia.",
+    "domains": "$k\\in\\mathbb N$, $H\\in\\mathbb R^{k\\times k}$, $u\\in\\mathbb R^k$.",
+    "nonvacuity": "$H=\\operatorname{diag}(1,0)$, $u=(1,0)$: $p=1$. The paper's finite check covers diagonal $H$ in dimension 1–3.",
+    "preparer": "site-publication-bf32e4c5f9d39db3a8c75333e6c6cb7e11f98c19",
+    "reviewer": "site-review-tmja72g9CoIootcAQrjJai-iMN5XTWAjAtMgu-aKkjk",
+    "source_sha256": "83213168972c65b43b346bc4032c2bc4c5dee917d147bced5f5af9766afc8926",
+    "target_digest": "b8cd2422ea0ed04d6b9f8ac75328ec39cefadf1b778626da6a74845eba346c5c"
+  },
+  "schema": "mathesis.paper-target-proposal.v1",
+  "source": {
+    "authors": [
+      "Haobo Ma",
+      "Wenlin Zhang"
+    ],
+    "locator": "quote_1: bytes 18467..18719 sha256 a7a0c66be679923ec6f345a660e0f8ec44ae720d4e347f9a2a32d74e8c7bd4fc",
+    "path": "README.md",
+    "prior_credit": "{\"authors\": [{\"affiliation\": \"ChronoAI Pte Ltd, Singapore\", \"name\": \"Haobo Ma\"}, {\"affiliation\": \"National University of Singapore; ChronoAI Pte Ltd, Singapore\", \"name\": \"Wenlin Zhang\"}], \"concept_doi\": \"10.5281/zenodo.23965055\", \"current_version\": 2, \"doi\": \"10.5281/zenodo.23965056\", \"license\": \"CC-BY-4.0\", \"source\": {\"bytes\": 21673, \"sha256\": \"3d48172d292c85820257cb69fba86130bfc1005bd1a5984c46b0740e68ae2a80\", \"url\": \"/api/v1/collected-papers/das-mohanty-singular-squared-distance-laplacian/files/source?version=2\"}, \"work\": \"das-mohanty-singular-squared-distance-laplacian\"}",
+    "revision": "bf32e4c5f9d39db3a8c75333e6c6cb7e11f98c19",
+    "sha256": "83213168972c65b43b346bc4032c2bc4c5dee917d147bced5f5af9766afc8926"
+  },
+  "source_digest": "83213168972c65b43b346bc4032c2bc4c5dee917d147bced5f5af9766afc8926",
+  "sources": {
+    "README.md": {
+      "sha256": "83213168972c65b43b346bc4032c2bc4c5dee917d147bced5f5af9766afc8926"
+    }
+  },
+  "target": {
+    "lean": "import Mathlib\n\n-- Inertia (positive, zero, negative), counted with algebraic multiplicity\n-- as roots of the characteristic polynomial.\nnoncomputable def posIdx {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) : ℕ :=\n  (M.charpoly.roots.filter (fun x => 0 < x)).card\n\nnoncomputable def zeroIdx {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) : ℕ :=\n  M.charpoly.roots.count 0\n\nnoncomputable def negIdx {ι : Type} [Fintype ι] [DecidableEq ι] (M : Matrix ι ι ℝ) : ℕ :=\n  (M.charpoly.roots.filter (fun x => x < 0)).card\n\n-- Corollary 11 (structured downdate K = H - (Hu)(Hu)ᵀ / p, p = uᵀ H u ≠ 0).\ndef wishpool_target_prop : Prop :=\n  ∀ (k : ℕ) (H : Matrix (Fin k) (Fin k) ℝ) (u : Fin k → ℝ),\n    H.IsSymm →\n    dotProduct u (H.mulVec u) ≠ 0 →\n    (0 < dotProduct u (H.mulVec u) →\n      posIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) + 1 = posIdx H ∧\n      zeroIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) = zeroIdx H + 1 ∧\n      negIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) = negIdx H) ∧\n    (dotProduct u (H.mulVec u) < 0 →\n      posIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) = posIdx H ∧\n      zeroIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) = zeroIdx H + 1 ∧\n      negIdx (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)) + 1 = negIdx H) ∧\n    -- ker K = ker H ⊕ ℝ u (internal direct sum)\n    LinearMap.ker (Matrix.mulVecLin (H - (1 / dotProduct u (H.mulVec u)) •\n          Matrix.vecMulVec (H.mulVec u) (H.mulVec u)))\n      = LinearMap.ker (Matrix.mulVecLin H) ⊔ Submodule.span ℝ {u} ∧\n    Disjoint (LinearMap.ker (Matrix.mulVecLin H)) (Submodule.span ℝ {u})\n",
+    "state": "preparing",
+    "target_digest": "b8cd2422ea0ed04d6b9f8ac75328ec39cefadf1b778626da6a74845eba346c5c"
+  },
+  "target_id": "proposition"
+}
